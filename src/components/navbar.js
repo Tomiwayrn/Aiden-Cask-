@@ -2,21 +2,21 @@ import React from 'react';
 import { Box, Button } from '@mui/material';
 import logo from '../assests/images/logo.svg';
 
-export default function MuiNavBar() {
+export default function NavBar() {
   return (
     <Box
       component="nav"
+      aria-label="Main navigation"
       sx={{
         // Keeps the background spanning the full width of the screen
-        width: '100vw',
-        position: 'relative',
-        left: '50%',
-        right: '50%',
-        marginLeft: '-50vw',
-        marginRight: '-50vw',
-        backgroundColor: 'rgba(18, 18, 18, 0.8)',
+        width: '100%',
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        zIndex: 1100,
+        backgroundColor: "transparent",
         backdropFilter: 'blur(12px)',
-        borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+        border: "none",
         boxSizing: 'border-box',
       }}
     >
@@ -26,19 +26,19 @@ export default function MuiNavBar() {
           maxWidth: '1200px', // Adjust this value (e.g., 1000px, 1200px) to control how far apart they sit
           margin: '0 auto',   // Centers the navbar content on wide screens
           display: 'flex',
-          flexDirection: { xs: 'column', md: 'row' },
+          flexDirection: 'row',
           justifyContent: 'space-between',
           alignItems: 'center',
-          py: { xs: 2, md: 2 },
-          px: { xs: 3, md: 4 },
+          py: { xs: 0.5, md: 1 },
+          px: { xs: 2, md: 3 },
           boxSizing: 'border-box',
-          gap: { xs: 2, md: 0 },
+          gap: { xs: 0, md: 0 },
         }}
       >
         {/* Clickable Logo Image */}
         <Box
           component="a"
-          href="/"
+          href="#home"
           sx={{
             display: 'inline-flex',
             alignItems: 'center',
@@ -50,7 +50,7 @@ export default function MuiNavBar() {
             src={logo}
             alt="Logo"
             sx={{
-              height: { xs: 45, md: 50 },
+              height: { xs: 35, md: 50 },
               width: 'auto',
               objectFit: 'contain',
             }}
@@ -61,35 +61,67 @@ export default function MuiNavBar() {
         <Box
           sx={{
             display: 'flex',
-            flexDirection: { xs: 'column', md: 'row' },
+            flexDirection: "row",
             alignItems: 'center',
-            gap: { xs: 1.5, md: 4 },
+            gap: { xs: 1, md: 4 },
           }}
         >
           <Button
             component="a"
-            href="/about"
+            href="#mixer"
             color="inherit"
              className='nav-link'
             sx={{
               textTransform: 'none',
-              fontSize: '1rem',
+              color: '#ffffff',
+              fontFamily: '"Averia Serif Libre", serif',
               fontWeight: 500,
-              color: '#ffffff', fontFamily: '"Averia Serif Libre", serif', fontWeight: 500, fontSize: 20
+              fontSize: 15
             }}
           >
             Mixer
           </Button>
           <Button
             component="a"
-            href="/contact"
+            href="#cocktails"
             color="inherit"
             className='nav-link'
              sx={{
               textTransform: 'none',
-              fontSize: '1rem',
+              color: '#ffffff',
+              fontFamily: '"Averia Serif Libre", serif',
               fontWeight: 500,
-              color: '#ffffff', fontFamily: '"Averia Serif Libre", serif', fontWeight: 500, fontSize: 20
+              fontSize: 15
+            }}
+          >
+            Cocktails
+          </Button>
+          <Button
+            component="a"
+            href="#about"
+            color="inherit"
+            className="nav-link"
+            sx={{
+              textTransform: 'none',
+              color: '#ffffff',
+              fontFamily: '"Averia Serif Libre", serif',
+              fontSize: { xs: 13, md: 15 },
+              display: { xs: 'none', md: 'inline-flex' },
+            }}
+          >
+            About
+          </Button>
+          <Button
+            component="a"
+            href="#contact"
+            color="inherit"
+            className="nav-link"
+            sx={{
+              textTransform: 'none',
+              color: '#ffffff',
+              fontFamily: '"Averia Serif Libre", serif',
+              fontSize: { xs: 13, md: 15 },
+              display: { xs: 'none', md: 'inline-flex' },
             }}
           >
             Contact

@@ -1,17 +1,18 @@
 import Home from './pages/home'
 import NavBar from './components/navbar';
 import { createTheme, ThemeProvider, CssBaseline } from '@mui/material';
-import bgImage from './assests/images/background.jpg'; // Recommended for local files
+import gsap from 'gsap';
+import { SplitText } from 'gsap/SplitText';
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(SplitText, ScrollTrigger);
 
 const theme = createTheme({
   components: {
     MuiCssBaseline: {
       styleOverrides: {
         body: {
-           backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(${bgImage})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat',
+           backgroundColor: '#000000',
           minHeight: '100vh',
         },
       },
@@ -26,7 +27,9 @@ const theme = createTheme({
     h5: {
       fontFamily: "'DM Serif Display', serif",
     },
-
+     h2: {
+      fontFamily: "'DM Serif Display', serif",
+    },
     // Optional: explicitly target body1 (standard <p> tag) if you want it separate from the app default
     body1: {
       fontFamily: "'Averia Serif Libre', sans-serif",
