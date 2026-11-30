@@ -68,30 +68,14 @@ export default function NavBar() {
         >
           <Button
             component="a"
-            href="#mixer"
+            href="#cocktails"
             color="inherit"
-             className='nav-link'
+            className="nav-link"
             sx={{
               textTransform: 'none',
               color: '#ffffff',
               fontFamily: '"Averia Serif Libre", serif',
-              fontWeight: 500,
-              fontSize: 15
-            }}
-          >
-            Mixer
-          </Button>
-          <Button
-            component="a"
-            href="#cocktails"
-            color="inherit"
-            className='nav-link'
-             sx={{
-              textTransform: 'none',
-              color: '#ffffff',
-              fontFamily: '"Averia Serif Libre", serif',
-              fontWeight: 500,
-              fontSize: 15
+              fontSize: { xs: 13, md: 15 },
             }}
           >
             Cocktails

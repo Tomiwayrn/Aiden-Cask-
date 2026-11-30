@@ -268,11 +268,24 @@ html {
 }
 
 .cocktail-explorer-section,
+.cocktails-section,
 .about-section,
 .contact-section,
 .site-footer {
   position: relative;
   z-index: 21;
+}
+
+.cocktails-section {
+  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 5vw, 5rem);
+  color: #fff;
+  background: transparent;
+  scroll-margin-top: 2rem;
+}
+
+.cocktails-section-inner {
+  width: min(100%, 1240px);
+  margin: 0 auto;
 }
 
 .cocktail-explorer-section {

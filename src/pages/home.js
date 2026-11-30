@@ -1,6 +1,33 @@
 import React from 'react';
 import Hero from '../components/sections/Hero';
-import CocktailMixer from '../components/sections/CocktailMixer';
+import { cocktails } from '../data/cocktails';
+
+function CocktailCard({ cocktail }) {
+  return (
+    <article className="cocktail-card">
+      <img className="cocktail-card-image" src={cocktail.image} alt={cocktail.name} />
+      <div className="cocktail-card-content">
+        <h3>{cocktail.name}</h3>
+        <ul className="cocktail-ingredients" aria-label={`${cocktail.name} ingredients`}>
+          {cocktail.requiredIngredients.map(({ name, amount }) => (
+            <li key={name}>
+              <span>{name}</span>
+              <span>{amount}</span>
+            </li>
+          ))}
+          <li>
+            <span>Garnish</span>
+            <span>{cocktail.garnish}</span>
+          </li>
+        </ul>
+        <details className="cocktail-method">
+          <summary>How to make it</summary>
+          <p>{cocktail.method}</p>
+        </details>
+      </div>
+    </article>
+  );
+}
 
 function NewsletterForm() {
   const [message, setMessage] = React.useState('');
@@ -35,15 +62,26 @@ function Home() {
     <>
       <main>
         <Hero />
-        <CocktailMixer />
+        <section className="cocktails-section" id="cocktails" aria-labelledby="cocktails-title">
+          <div className="cocktails-section-inner">
+            <div className="section-heading">
+              <h2 id="cocktails-title">The classics</h2>
+              <p>Four enduring cocktails, thoughtfully made.</p>
+            </div>
+            <div className="cocktail-grid">
+              {cocktails.map((cocktail) => (
+                <CocktailCard key={cocktail.id} cocktail={cocktail} />
+              ))}
+            </div>
+          </div>
+        </section>
         <section className="about-section" id="about" aria-labelledby="about-title">
           <div className="about-content">
             <h2 id="about-title">A good drink starts with what you have.</h2>
             <p>
-              Browse a few enduring cocktail recipes, or choose the ingredients on your bar
-              and find a classic you can make.
+              Browse a few enduring cocktail recipes and discover a classic you can make.
             </p>
-            <a className="about-link" href="#mixer">Find your next pour</a>
+            <a className="about-link" href="#cocktails">Find your next pour</a>
           </div>
           <img src={require('../assests/images/footer-drinks.png')} alt="" />
         </section>
