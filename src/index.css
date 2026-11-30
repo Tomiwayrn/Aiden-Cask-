@@ -278,7 +278,7 @@ html {
 .cocktails-section {
   padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 5vw, 5rem);
   color: #fff;
-  background: transparent;
+  background: #000;
   scroll-margin-top: 2rem;
 }
 
@@ -302,6 +302,31 @@ html {
   max-width: 680px;
   margin: 0 auto clamp(1.5rem, 3vw, 2.5rem);
   text-align: center;
+}
+
+.cocktails-section .section-heading {
+  display: flex;
+  max-width: none;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
+  text-align: left;
+}
+
+.cocktails-section .section-heading h2 {
+  color: #f3eadc;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  text-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  letter-spacing: -0.035em;
+}
+
+.cocktails-section .section-heading p {
+  max-width: 32ch;
+  margin: 0 0 0.35rem;
+  color: #cfbda7;
+  text-align: right;
 }
 
 .section-heading h2,
@@ -409,37 +434,43 @@ html {
   color: #d2c4b1;
 }
 
-.cocktail-grid {
+.cocktail-flex-carousel {
+  border: 1px solid rgba(192, 151, 105, 0.22);
+  border-radius: clamp(1rem, 2vw, 1.5rem);
+  background: #000;
+  box-shadow: 0 22px 56px rgba(0, 0, 0, 0.42);
+  isolation: isolate;
+}
+
+.cocktail-flex-carousel .flex-carousel__title {
+  color: #f5e8d4;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
+}
+
+.cocktail-flex-carousel .flex-carousel__count {
+  color: #c9a77d;
+}
+
+.cocktail-recipe-panel {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   align-items: start;
-  gap: 1rem;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  margin-top: clamp(1.25rem, 2.5vw, 2rem);
+  padding: clamp(1.5rem, 3vw, 2.25rem) 0;
+  border-block: 1px solid rgba(192, 151, 105, 0.24);
 }
 
-.cocktail-card {
-  min-width: 0;
-  overflow: hidden;
-  color: #fff;
-  background: #090909;
-}
-
-.cocktail-card-image {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  background: #322a21;
-}
-
-.cocktail-card-content {
-  padding: 1rem;
-}
-
-.cocktail-card h3 {
+.cocktail-recipe-panel h3 {
   margin: 0 0 1rem;
   font-family: 'DM Serif Display', Georgia, serif;
-  font-size: 1.65rem;
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
   font-weight: 400;
+  letter-spacing: -0.025em;
 }
 
 .hero-title-text,
@@ -447,7 +478,7 @@ html {
 .results-heading h2,
 .about-content h2,
 .contact-copy h2,
-.cocktail-card h3 {
+.cocktail-recipe-panel h3 {
   color: #f6f5f0;
   background-image: linear-gradient(
     180deg,
@@ -466,9 +497,16 @@ html {
     0 8px 11px rgba(0, 0, 0, 0.48);
 }
 
+.cocktail-recipe-panel h3 {
+  color: #f3eadc;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  text-shadow: 0 6px 20px rgba(0, 0, 0, 0.48);
+}
+
 .cocktail-ingredients {
   display: grid;
-  gap: 0.6rem;
+  gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -478,23 +516,33 @@ html {
   display: flex;
   justify-content: space-between;
   gap: 0.75rem;
-  color: #fff;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid rgba(255, 244, 225, 0.09);
+  color: #e7dccd;
   font-size: 0.9rem;
 }
 
+.cocktail-ingredients li:last-child {
+  border-bottom: 0;
+}
+
 .cocktail-ingredients li span:last-child {
-  color: #fff;
+  color: #d3b58f;
+  font-variant-numeric: tabular-nums;
   text-align: right;
 }
 
 .cocktail-method {
   margin-top: 1rem;
-  border-top: 1px solid rgba(244, 234, 219, 0.18);
+  border-top: 1px solid rgba(255, 244, 225, 0.13);
 }
 
 .cocktail-method summary {
   padding: 0.9rem 0 0.25rem;
-  color: #fff;
+  color: #e9d4b8;
+  font-size: 0.88rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   cursor: pointer;
 }
 
@@ -503,6 +551,11 @@ html {
   color: #d2c4b1;
   font-size: 0.92rem;
   line-height: 1.6;
+}
+
+.cocktail-flex-carousel:focus-visible {
+  outline: 2px solid #c9a77d;
+  outline-offset: 4px;
 }
 
 .no-cocktail-results {
@@ -673,22 +726,16 @@ html {
   font-size: 0.8rem;
 }
 
-@media (max-width: 1000px) {
-  .cocktail-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 641px) {
-  .cocktail-card-image {
-    height: clamp(260px, 29vw, 380px);
-    aspect-ratio: auto;
-    object-fit: contain;
-    background: #090909;
-  }
-}
-
 @media (max-width: 640px) {
+  .cocktails-section .section-heading {
+    display: block;
+  }
+
+  .cocktails-section .section-heading p {
+    margin-top: 0.6rem;
+    text-align: left;
+  }
+
   .hero-copy p {
     font-size: 1rem;
   }
@@ -697,24 +744,9 @@ html {
     max-width: 14ch;
   }
 
-  .cocktail-grid {
+  .cocktail-recipe-panel {
     grid-template-columns: 1fr;
     gap: 1.25rem;
-  }
-
-  .cocktail-card {
-    display: grid;
-    grid-template-columns: minmax(100px, 0.8fr) minmax(0, 1fr);
-  }
-
-  .cocktail-card-image {
-    height: 100%;
-    min-height: 100%;
-    aspect-ratio: auto;
-  }
-
-  .cocktail-card-content {
-    padding: 1rem;
   }
 
   .results-heading {
