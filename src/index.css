@@ -95,7 +95,6 @@ html {
   line-height: 0.72;
   letter-spacing: -0.045em;
   white-space: nowrap;
-  text-shadow: 0 12px 38px rgba(0, 0, 0, 0.24);
 }
 
 .hero-visual {
@@ -443,6 +442,30 @@ html {
   font-weight: 400;
 }
 
+.hero-title-text,
+.section-heading h2,
+.results-heading h2,
+.about-content h2,
+.contact-copy h2,
+.cocktail-card h3 {
+  color: #f6f5f0;
+  background-image: linear-gradient(
+    180deg,
+    #fffefa 0%,
+    #f3f0e8 38%,
+    #d6d0c3 72%,
+    #fffdf6 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow:
+    0 -1px 0 rgba(255, 255, 255, 0.8),
+    0 1px 0 rgba(110, 104, 95, 0.75),
+    0 2px 0 rgba(70, 65, 58, 0.7),
+    0 8px 11px rgba(0, 0, 0, 0.48);
+}
+
 .cocktail-ingredients {
   display: grid;
   gap: 0.6rem;
@@ -653,6 +676,15 @@ html {
 @media (max-width: 1000px) {
   .cocktail-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 641px) {
+  .cocktail-card-image {
+    height: clamp(260px, 29vw, 380px);
+    aspect-ratio: auto;
+    object-fit: contain;
+    background: #090909;
   }
 }
 

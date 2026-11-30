@@ -31,6 +31,9 @@ const Hero = () => {
       .to('.hero-title', {
         y: '-18%',
         scale: 1.12,
+        ease: 'none',
+      }, 0)
+      .to('.hero-title-text', {
         opacity: 0.15,
         ease: 'none',
       }, 0)
@@ -61,7 +64,9 @@ const Hero = () => {
   return (
     <section className="image-container hero-section" id="home" aria-labelledby="hero-title">
       <div className="hero-inner">
-        <h1 className="hero-title" id="hero-title">MARGARITA</h1>
+        <h1 className="hero-title" id="hero-title">
+          <span className="hero-title-text">MARGARITA</span>
+        </h1>
 
         <div className="hero-copy hero-copy-left">
           <p>A citrus classic</p>

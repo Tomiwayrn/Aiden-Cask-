@@ -1,4 +1,6 @@
 import React from 'react';
+import { useGSAP } from '@gsap/react';
+import gsap from 'gsap';
 import { cocktails } from '../../data/cocktails';
 
 function CocktailCard({ cocktail }) {
@@ -29,8 +31,42 @@ function CocktailCard({ cocktail }) {
 }
 
 export default function CocktailsSection() {
+  const sectionRef = React.useRef(null);
+
+  useGSAP(() => {
+    const section = sectionRef.current;
+    const motionPreferences = gsap.matchMedia();
+
+    motionPreferences.add('(prefers-reduced-motion: no-preference)', () => {
+      section.querySelectorAll('.section-heading, .cocktail-card-content').forEach((textBlock) => {
+        gsap.fromTo(
+          textBlock,
+          { autoAlpha: 0, y: 14 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.8,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: textBlock,
+              start: 'top 88%',
+              once: true,
+            },
+          }
+        );
+      });
+    });
+
+    return () => motionPreferences.revert();
+  }, { scope: sectionRef });
+
   return (
-    <section className="cocktails-section" id="cocktails" aria-labelledby="cocktails-title">
+    <section
+      className="cocktails-section"
+      id="cocktails"
+      aria-labelledby="cocktails-title"
+      ref={sectionRef}
+    >
       <div className="cocktails-section-inner">
         <div className="section-heading">
           <h2 id="cocktails-title">The classics</h2>
