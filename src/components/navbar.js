@@ -3,14 +3,38 @@ import { Box, Button } from '@mui/material';
 import logo from '../assests/images/logo.svg';
 
 export default function NavBar() {
+  const [isVisible, setIsVisible] = React.useState(true);
+
+  React.useEffect(() => {
+    const heroSection = document.getElementById('home');
+    if (!heroSection) {
+      return undefined;
+    }
+
+    const updateVisibility = () => {
+      const heroHasPassed = heroSection.getBoundingClientRect().bottom <= 0;
+      setIsVisible(window.scrollY === 0 || heroHasPassed);
+    };
+
+    updateVisibility();
+    window.addEventListener('scroll', updateVisibility, { passive: true });
+    window.addEventListener('resize', updateVisibility);
+
+    return () => {
+      window.removeEventListener('scroll', updateVisibility);
+      window.removeEventListener('resize', updateVisibility);
+    };
+  }, []);
+
   return (
     <Box
       component="nav"
       aria-label="Main navigation"
+      aria-hidden={!isVisible}
       sx={{
         // Keeps the background spanning the full width of the screen
         width: '100%',
-        position: 'absolute',
+        position: 'fixed',
         top: 0,
         left: 0,
         zIndex: 1100,
@@ -18,6 +42,13 @@ export default function NavBar() {
         backdropFilter: 'blur(12px)',
         border: "none",
         boxSizing: 'border-box',
+        transform: isVisible ? 'translateY(0)' : 'translateY(-100%)',
+        opacity: isVisible ? 1 : 0,
+        visibility: isVisible ? 'visible' : 'hidden',
+        pointerEvents: isVisible ? 'auto' : 'none',
+        transition: isVisible
+          ? 'transform 240ms ease, opacity 240ms ease, visibility 0s'
+          : 'transform 240ms ease, opacity 240ms ease, visibility 0s 240ms',
       }}
     >
       {/* Inner container constraints the max-width and centers the contents */}
