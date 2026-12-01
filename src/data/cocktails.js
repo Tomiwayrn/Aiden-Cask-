@@ -14,7 +14,6 @@ export const cocktails = [
       { name: 'Ice', amount: 'For mixing' },
     ],
     garnish: 'Olive',
-    method: 'Stir the gin and dry vermouth with ice until chilled. Strain into a chilled glass and garnish with an olive.',
   },
   {
     id: 'paloma',
@@ -27,7 +26,6 @@ export const cocktails = [
       { name: 'Ice', amount: 'For serving' },
     ],
     garnish: 'Lime wedge',
-    method: 'Fill a glass with ice. Add tequila and lime juice, top with grapefruit soda, and stir gently.',
   },
   {
     id: 'mojito',
@@ -42,7 +40,6 @@ export const cocktails = [
       { name: 'Ice', amount: 'For serving' },
     ],
     garnish: 'Mint sprig',
-    method: 'Gently muddle the mint with lime juice and sugar. Add rum and ice, top with soda water, and stir.',
   },
   {
     id: 'margarita',
@@ -55,6 +52,5 @@ export const cocktails = [
       { name: 'Ice', amount: 'For shaking' },
     ],
     garnish: 'Salt rim',
-    method: 'Shake the tequila, orange liqueur, and lime juice with ice. Strain into a glass, with a salt rim if you like.',
   },
 ];

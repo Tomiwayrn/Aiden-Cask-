@@ -2,7 +2,8 @@ import React from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import margaritaImage from '../../assests/images/magarita.webp';
-import pansy from '../../assests/images/pansy.webp';
+import leaf from '../../assests/images/cocktail-left-leaf.png';
+import downArrow from '../../assests/images/arrow.png';
 
 const Hero = () => {
   useGSAP(() => {
@@ -47,16 +48,21 @@ const Hero = () => {
         opacity: 0,
         ease: 'none',
       }, 0)
-      .to('.firstPansy', {
+      .to('.hero-leaf-left', {
         x: '-40%',
         y: '30%',
         rotation: -18,
         ease: 'none',
       }, 0)
-      .to('.secondPansy', {
+      .to('.hero-leaf-right', {
         x: '40%',
         y: '-22%',
         rotation: 20,
+        ease: 'none',
+      }, 0)
+      .to('.hero-scroll-cue', {
+        opacity: 0,
+        y: 16,
         ease: 'none',
       }, 0);
   }, []);
@@ -68,24 +74,28 @@ const Hero = () => {
           <span className="hero-title-text">MARGARITA</span>
         </h1>
 
-        <div className="hero-copy hero-copy-left">
-          <p>A citrus classic</p>
-          <span>bright lime, a salted rim and a smooth tequila pour</span>
-        </div>
-
         <div className="hero-visual">
-          <span className="hero-orbit hero-orbit-left" aria-hidden="true" />
           <img className="hero-cocktail" src={margaritaImage} alt="A freshly poured Margarita cocktail" />
-          <span className="hero-orbit hero-orbit-right" aria-hidden="true" />
         </div>
 
-        <div className="hero-copy hero-copy-right">
-          <p>Made for golden hour</p>
-          <span>tart, balanced and best enjoyed slowly.</span>
+        <div className="hero-copy-layout">
+          <div className="hero-copy hero-copy-left">
+            <p>A citrus classic</p>
+            <span>bright lime, a salted rim and a smooth tequila pour</span>
+          </div>
+
+          <div className="hero-copy hero-copy-right">
+            <p>Made for golden hour</p>
+            <span>tart, balanced and best enjoyed slowly.</span>
+            <a className="hero-copy-link" href="#cocktails">View cocktails</a>
+          </div>
         </div>
 
-        <img className="firstPansy" src={pansy} alt="" aria-hidden="true" />
-        <img className="secondPansy" src={pansy} alt="" aria-hidden="true" />
+        <img className="hero-leaf-left" src={leaf} alt="" aria-hidden="true" />
+        <img className="hero-leaf-right" src={leaf} alt="" aria-hidden="true" />
+        <a className="hero-scroll-cue" href="#cocktails" aria-label="Scroll to cocktails">
+          <img src={downArrow} alt="" aria-hidden="true" />
+        </a>
       </div>
     </section>
   );

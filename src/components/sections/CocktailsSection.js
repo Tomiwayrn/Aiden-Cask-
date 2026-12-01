@@ -87,28 +87,25 @@ export default function CocktailsSection() {
           captureWheel
         />
         <article className="cocktail-recipe-panel" aria-labelledby="active-cocktail-title">
-          <div className="cocktail-recipe-overview">
-            <h3 id="active-cocktail-title">{activeCocktail.name}</h3>
-            <details className="cocktail-method">
-              <summary>How to make it</summary>
-              <p>{activeCocktail.method}</p>
-            </details>
-          </div>
-          <ul
-            className="cocktail-ingredients"
-            aria-label={`${activeCocktail.name} ingredients`}
-          >
-            {activeCocktail.requiredIngredients.map(({ name, amount }) => (
-              <li key={name}>
-                <span>{name}</span>
-                <span>{amount}</span>
+          <h3 id="active-cocktail-title">{activeCocktail.name}</h3>
+          <div className="cocktail-ingredients-group">
+            <h4 className="cocktail-ingredients-heading">Ingredients</h4>
+            <ul
+              className="cocktail-ingredients"
+              aria-label={`${activeCocktail.name} ingredients`}
+            >
+              {activeCocktail.requiredIngredients.map(({ name, amount }) => (
+                <li key={name}>
+                  <span>{name}</span>
+                  <span>{amount}</span>
+                </li>
+              ))}
+              <li>
+                <span>Garnish</span>
+                <span>{activeCocktail.garnish}</span>
               </li>
-            ))}
-            <li>
-              <span>Garnish</span>
-              <span>{activeCocktail.garnish}</span>
-            </li>
-          </ul>
+            </ul>
+          </div>
         </article>
       </div>
     </section>

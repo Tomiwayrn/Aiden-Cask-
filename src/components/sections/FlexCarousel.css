@@ -25,7 +25,7 @@
 }
 
 .flex-carousel:focus-visible {
-  box-shadow: inset 0 0 0 2px rgba(128, 128, 140, 0.55);
+  box-shadow: inset 0 0 0 2px rgba(203, 208, 214, 0.72);
 }
 
 .flex-carousel--fallback {
@@ -69,7 +69,7 @@
 }
 
 .flex-carousel__fallback-item:focus-visible {
-  outline: 2px solid rgba(244, 234, 219, 0.75);
+  outline: 2px solid rgba(245, 247, 250, 0.9);
   outline-offset: 4px;
 }
 
@@ -111,7 +111,7 @@
   font-size: 12px;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  opacity: 0.5;
+  opacity: 0.78;
   transition: opacity 400ms ease;
 }
 
