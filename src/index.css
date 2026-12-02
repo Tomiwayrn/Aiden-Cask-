@@ -1,3 +1,5 @@
+@tailwind utilities;
+
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
@@ -100,20 +102,6 @@ html {
   background: #cbd0d6;
 }
 
-.MuiTypography-root.title {
-  color: var(--text-primary);
-  display: block;
-  width: fit-content;
-  margin-left: auto;
-  margin-right: auto; /* Centers the text */
-}
-
-.MuiTypography-root.text {
-  font-size: 1rem;
-  line-height: 1.5;
-  color: var(--text-primary);
-  font-family:  'Averia Serif Libre', sans-serif
-}
 .image-container {
   position: relative;
   width: 100%;
@@ -418,36 +406,9 @@ html {
   }
 }
 
-.cocktail-explorer-section,
-.cocktails-section,
-.about-section,
-.contact-section,
 .site-footer {
   position: relative;
   z-index: 21;
-}
-
-.cocktails-section {
-  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 5vw, 5rem);
-  color: var(--text-primary);
-  background: #000;
-  scroll-margin-top: 2rem;
-}
-
-.cocktails-section-inner {
-  width: min(100%, 1240px);
-  margin: 0 auto;
-}
-
-.cocktail-explorer-section {
-  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 5vw, 5rem);
-  color: var(--text-primary);
-  background: transparent;
-}
-
-.cocktail-explorer-inner {
-  width: min(100%, 1240px);
-  margin: 0 auto;
 }
 
 .section-heading {
@@ -478,7 +439,6 @@ html {
 }
 
 .section-heading h2,
-.results-heading h2,
 .about-content h2,
 .contact-copy h2 {
   margin: 0;
@@ -497,89 +457,6 @@ html {
   color: var(--text-paragraph);
   font-size: 1rem;
   line-height: 1.7;
-}
-
-.ingredient-picker {
-  margin: 0;
-  padding: 1rem 0 1.25rem;
-  border: 0;
-  border-top: 1px solid var(--border-default);
-}
-
-.ingredient-picker legend {
-  padding: 0 1rem 0 0;
-  color: var(--text-primary);
-  font-family: 'DM Serif Display', Georgia, serif;
-  font-size: 1.35rem;
-}
-
-.ingredient-options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.7rem;
-  padding-top: 0.8rem;
-}
-
-.ingredient-option,
-.clear-ingredients,
-.text-button {
-  min-height: 44px;
-  padding: 0.65rem 1rem;
-  border: 1px solid var(--border-default);
-  border-radius: 999px;
-  color: var(--text-primary);
-  background: transparent;
-  font: inherit;
-  cursor: pointer;
-  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
-}
-
-.ingredient-option:hover,
-.clear-ingredients:not(:disabled):hover,
-.text-button:hover {
-  border-color: var(--border-strong);
-  background: var(--control-hover);
-}
-
-.ingredient-option.is-selected {
-  border-color: var(--border-strong);
-  color: var(--text-primary);
-  background: var(--control-selected);
-}
-
-.clear-ingredients {
-  margin-top: 1rem;
-  border-color: transparent;
-  color: var(--text-primary);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-.clear-ingredients:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-.cocktail-results {
-  padding-top: clamp(1.25rem, 3vw, 2.25rem);
-  scroll-margin-top: 2rem;
-}
-
-.results-heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-}
-
-.results-heading h2 {
-  font-size: clamp(1.8rem, 3vw, 2.7rem);
-}
-
-.results-heading p {
-  margin: 0;
-  color: var(--text-paragraph);
 }
 
 .cocktail-flex-carousel {
@@ -640,13 +517,10 @@ html {
 
 .hero-title-text,
 .section-heading h2,
-.results-heading h2,
 .about-content h2,
 .contact-copy h2,
 .cocktail-recipe-panel h3,
 .cocktail-ingredients-heading,
-.footer-brand,
-.MuiTypography-root.title,
 .cocktail-flex-carousel .flex-carousel__title {
   color: var(--text-primary);
   background-image: var(--title-sheen);
@@ -708,63 +582,6 @@ html {
 .cocktail-flex-carousel:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 4px;
-}
-
-.no-cocktail-results {
-  padding: 1.25rem;
-  border: 1px solid var(--border-default);
-  text-align: center;
-}
-
-.no-cocktail-results p {
-  margin-top: 0;
-  color: var(--text-paragraph);
-}
-
-.about-section {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(240px, 0.8fr);
-  align-items: center;
-  gap: clamp(1.5rem, 5vw, 4.5rem);
-  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 6vw, 6rem);
-  color: var(--text-primary);
-  background: transparent;
-}
-
-.about-content {
-  width: min(100%, 620px);
-  justify-self: end;
-}
-
-.about-content p {
-  margin-left: 0;
-}
-
-.about-content img,
-.about-section img {
-  display: block;
-  width: min(100%, 480px);
-  max-height: 420px;
-  justify-self: start;
-  object-fit: contain;
-}
-
-.about-link {
-  display: inline-block;
-  margin-top: 1.5rem;
-  color: var(--text-primary);
-  font-weight: 600;
-  text-underline-offset: 0.25em;
-}
-
-.about-link:hover {
-  color: var(--text-primary);
-}
-
-.contact-section {
-  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 6vw, 6rem);
-  color: var(--text-primary);
-  background: transparent;
 }
 
 @property --panel-border-angle {
@@ -855,88 +672,120 @@ html {
   text-transform: uppercase;
 }
 
-.newsletter-form-row {
+.newsletter-form-fields {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
   gap: 0.75rem;
 }
 
-.newsletter-form input {
+.newsletter-form-fields label {
+  margin-bottom: -0.25rem;
+}
+
+.newsletter-form input,
+.newsletter-form textarea {
   min-width: 0;
   min-height: 56px;
   padding: 0.8rem 1rem;
-  border: 1px solid var(--border-strong);
-  border-radius: 0.85rem;
-  color: #171b20;
-  background-image:
-    linear-gradient(110deg, transparent 38%, rgba(235, 211, 163, 0.42) 50%, transparent 62%),
-    var(--control-surface);
-  background-size: 250% 100%, 100% 100%;
-  background-position: 0% 0, 0 0;
-  background-repeat: no-repeat;
-  caret-color: #171b20;
+  border: 1px solid rgba(235, 211, 163, 0.32);
+  border-radius: 0.65rem;
+  color: var(--text-primary);
+  background-color: #14120f;
+  background-image: linear-gradient(145deg, rgba(235, 211, 163, 0.045), transparent 62%);
+  caret-color: var(--text-paragraph);
   font: inherit;
   transition:
-    background-position 520ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms ease,
     border-color 180ms ease,
     box-shadow 180ms ease;
 }
 
-.newsletter-form input::placeholder {
-  color: #59616b;
+.newsletter-form textarea {
+  min-height: 112px;
+  max-height: 220px;
+  resize: vertical;
+}
+
+.newsletter-form input::placeholder,
+.newsletter-form textarea::placeholder {
+  color: #b8aa8d;
   opacity: 1;
 }
 
-.newsletter-form input:focus-visible {
-  background-position: 100% 0, 0 0;
+.newsletter-form input:hover,
+.newsletter-form textarea:hover {
+  border-color: rgba(235, 211, 163, 0.58);
+}
+
+.newsletter-form input:focus-visible,
+.newsletter-form textarea:focus-visible {
+  background-color: #1b1812;
   border-color: var(--text-paragraph);
-  box-shadow: 0 0 0 4px rgba(235, 211, 163, 0.18);
+  box-shadow: 0 0 0 3px rgba(235, 211, 163, 0.16), 0 10px 24px rgba(0, 0, 0, 0.2);
   outline: 2px solid var(--text-paragraph);
   outline-offset: 3px;
 }
 
 .newsletter-form button {
-  min-width: 144px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
   min-height: 56px;
+  margin-top: 0.75rem;
   padding: 0.8rem 1.25rem;
-  border: 1px solid var(--control-button-border);
-  border-radius: 0;
-  color: var(--text-primary);
-  background-image:
-    linear-gradient(110deg, transparent 38%, rgba(235, 211, 163, 0.22) 50%, transparent 62%),
-    var(--control-button-surface);
-  background-size: 250% 100%, 100% 100%;
-  background-position: 0% 0, 0 0;
-  background-repeat: no-repeat;
+  border: 1px solid var(--text-paragraph);
+  border-radius: 999px;
+  color: #17140e;
+  background: var(--text-paragraph);
   font: inherit;
   font-weight: 600;
+  letter-spacing: 0.02em;
   cursor: pointer;
   transition:
-    background-position 560ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 180ms ease,
-    filter 180ms ease,
-    box-shadow 180ms ease;
+    background-color 180ms ease,
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms ease;
+}
+
+.newsletter-form button::before {
+  position: absolute;
+  top: -50%;
+  left: -25%;
+  width: 45%;
+  height: 200%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.48), transparent);
+  content: '';
+  pointer-events: none;
+  transform: translateX(-150%) skewX(-20deg);
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.newsletter-form button > span {
+  position: relative;
+  z-index: 1;
 }
 
 .newsletter-form button:hover {
-  background-position: 100% 0, 0 0;
-  filter: brightness(1.04);
+  background-color: #f3deb0;
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(235, 211, 163, 0.16);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+}
+
+.newsletter-form button:hover::before,
+.newsletter-form button:focus-visible::before {
+  transform: translateX(380%) skewX(-20deg);
 }
 
 .newsletter-form button:focus-visible {
-  background-position: 100% 0, 0 0;
   outline: 2px solid var(--text-paragraph);
   outline-offset: 3px;
 }
 
 .newsletter-form button:active {
-  transform: translateY(0) scale(0.98);
-  box-shadow: 0 3px 10px rgba(235, 211, 163, 0.1);
+  transform: translateY(0) scale(0.985);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
 }
 
-.form-note,
 .form-status {
   margin: 0.7rem 0 0;
   color: var(--text-paragraph);
@@ -998,27 +847,12 @@ html {
   isolation: isolate;
   padding: clamp(4rem, 8vw, 7.5rem) clamp(1.25rem, 6vw, 6rem) clamp(1.5rem, 3vw, 2.5rem);
   color: var(--text-primary);
-  background:
-    radial-gradient(ellipse at 82% 50%, rgba(32, 32, 36, 0.72), transparent 48%),
-    #050506;
-}
-
-.site-footer-inner {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  align-items: center;
-  gap: clamp(2rem, 4vw, 5rem);
-  width: min(1200px, 100%);
-  min-height: min(88svh, 780px);
-  margin-inline: auto;
-}
-
-.footer-details {
-  position: relative;
-  z-index: 1;
-  text-align: center;
+  background-image:
+    linear-gradient(90deg, rgba(5, 5, 6, 0.94) 0%, rgba(5, 5, 6, 0.84) 42%, rgba(5, 5, 6, 0.58) 100%),
+    url('./assests/images/footer-bg.webp');
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
 }
 
 .footer-details h2 {
@@ -1028,11 +862,6 @@ html {
   font-size: clamp(2rem, 3.8vw, 3.5rem);
   font-weight: 400;
   line-height: 1.05;
-}
-
-.footer-info {
-  display: grid;
-  gap: clamp(1.2rem, 2vw, 1.65rem);
 }
 
 .footer-info-group h3,
@@ -1076,70 +905,42 @@ html {
   list-style: none;
 }
 
-.footer-social {
-  margin-top: clamp(1.4rem, 2.4vw, 2rem);
-}
-
 .footer-social h3 {
   color: var(--text-primary);
 }
 
-.footer-social-links {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1.15rem;
+.footer-social-links a {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--text-primary);
+  transition:
+    background-color 180ms ease,
+    transform 180ms ease;
 }
 
-.footer-social-links span {
+.footer-social-links a:hover {
+  background-color: rgba(235, 211, 163, 0.08);
+  color: var(--text-paragraph);
+  transform: translateY(-2px) scale(1.06);
+}
+
+.footer-social-links a:focus-visible {
+  color: var(--text-paragraph);
+  outline: 2px solid var(--text-paragraph);
+  outline-offset: 3px;
+}
+
+.footer-social-links a:active {
+  transform: scale(0.96);
+}
+
+.footer-social-links svg {
   display: block;
   width: 1.1rem;
   height: 1.1rem;
-}
-
-.footer-social-links img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.footer-social-note {
-  max-width: 36ch;
-  margin: 0.75rem auto 0;
-  color: var(--text-secondary);
-  font-size: 0.68rem;
-  line-height: 1.5;
-}
-
-.footer-artwork {
-  position: relative;
-  align-self: stretch;
-  display: flex;
-  min-height: min(68svh, 620px);
-  align-items: flex-end;
-  justify-content: flex-end;
-}
-
-.footer-artwork-leaf {
-  position: absolute;
-  top: 3%;
-  right: -2%;
-  width: clamp(150px, 18vw, 235px);
-  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.32));
-  transform: scaleX(-1) rotate(12deg);
-}
-
-.footer-artwork-drinks {
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: min(100%, 520px);
-  max-height: 70svh;
-  margin-left: auto;
-  object-fit: contain;
-  object-position: bottom right;
-  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.28));
 }
 
 @media (max-width: 640px) {
@@ -1160,37 +961,15 @@ html {
 @media (max-width: 760px) {
   .site-footer {
     padding: 3.75rem 1.25rem 1.5rem;
-  }
-
-  .site-footer-inner {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-    min-height: 0;
+    background-image:
+      linear-gradient(rgba(5, 5, 6, 0.84), rgba(5, 5, 6, 0.92)),
+      url('./assests/images/footer-bg.webp');
+    background-position: center;
   }
 
   .footer-details h2 {
     margin-bottom: 1.75rem;
     font-size: clamp(2.55rem, 9vw, 3.5rem);
-  }
-
-  .footer-artwork {
-    width: min(100%, 25rem);
-    min-height: 13rem;
-    margin: 0 auto;
-  }
-
-  .footer-artwork-leaf {
-    top: auto;
-    right: auto;
-    bottom: -0.5rem;
-    left: -0.5rem;
-    width: clamp(100px, 36vw, 145px);
-    transform: rotate(-12deg);
-  }
-
-  .footer-artwork-drinks {
-    width: min(88%, 360px);
-    max-height: none;
   }
 
   .hero-copy span {
@@ -1203,41 +982,14 @@ html {
     gap: 1.5rem;
   }
 
-  .results-heading {
-    display: block;
-  }
-
-  .results-heading p {
-    margin-top: 0.5rem;
-  }
-
-  .about-section {
-    grid-template-columns: 1fr;
-  }
-
-  .about-content,
-  .contact-copy,
-  .newsletter-form,
-  .about-section img {
-    width: 100%;
-    justify-self: stretch;
-  }
-
-  .about-section img {
-    max-height: 260px;
-  }
-
-  .newsletter-form-row {
-    grid-template-columns: 1fr;
-  }
-
-  .newsletter-form button {
-    width: 100%;
-  }
-
   .newsletter-form input,
   .newsletter-form button {
     min-height: 54px;
+  }
+
+  .newsletter-form textarea {
+    min-height: 108px;
+    max-height: 220px;
   }
 
   .form-status {
@@ -1252,22 +1004,26 @@ html {
   }
 
   .newsletter-form input,
+  .newsletter-form textarea,
   .newsletter-form button {
     transition: none;
-    background-size: 100% 100%;
-    background-position: 0 0;
   }
 
-  .newsletter-form input {
-    background-image: var(--control-surface);
-  }
-
-  .newsletter-form button {
-    background-image: var(--control-button-surface);
+  .newsletter-form button::before {
+    display: none;
   }
 
   .newsletter-form button:hover,
   .newsletter-form button:active {
+    transform: none;
+  }
+
+  .footer-social-links a {
+    transition: none;
+  }
+
+  .footer-social-links a:hover,
+  .footer-social-links a:active {
     transform: none;
   }
 

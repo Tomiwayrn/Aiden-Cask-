@@ -213,52 +213,23 @@ export default function NavBar() {
           : 'transform 240ms ease, opacity 240ms ease, visibility 0s 240ms',
       }}
     >
-      {/* Inner container constraints the max-width and centers the contents */}
       <Box
-        sx={{
-          maxWidth: '1200px', // Adjust this value (e.g., 1000px, 1200px) to control how far apart they sit
-          margin: '0 auto',   // Centers the navbar content on wide screens
-          display: 'flex',
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          py: { xs: 0.5, md: 1 },
-          px: { xs: 1, md: 3 },
-          boxSizing: 'border-box',
-          gap: { xs: 0, md: 0 },
-        }}
+        className="mx-auto box-border flex max-w-[1200px] items-center justify-between px-2 py-1 navMd:px-6 navMd:py-2"
       >
-        {/* Clickable Logo Image */}
         <Box
           component="a"
           href="#home"
-          sx={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            textDecoration: 'none',
-          }}
+          className="inline-flex items-center no-underline"
         >
           <Box
             component="img"
             src={logo}
             alt="Logo"
-            sx={{
-              height: { xs: 35, md: 50 },
-              width: 'auto',
-              objectFit: 'contain',
-            }}
+            className="h-[35px] w-auto object-contain navMd:h-[50px]"
           />
         </Box>
 
-        {/* Nav Links */}
-        <Box
-          sx={{
-            display: 'flex',
-            flexDirection: "row",
-            alignItems: 'center',
-            gap: { xs: 0.25, sm: 2, md: 4 },
-          }}
-        >
+        <Box className="flex items-center gap-0.5 navSm:gap-4 navMd:gap-8">
           {navSections.map(({ id, label }) => (
             <ScrambleNavLink
               key={id}

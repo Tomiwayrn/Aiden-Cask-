@@ -60,12 +60,12 @@ export default function CocktailsSection() {
 
   return (
     <section
-      className="cocktails-section"
+      className="cocktails-section relative z-[21] scroll-mt-8 bg-black px-[clamp(1.25rem,5vw,5rem)] py-[clamp(2.5rem,5vw,4.5rem)] text-[var(--text-primary)]"
       id="cocktails"
       aria-labelledby="cocktails-title"
       ref={sectionRef}
     >
-      <div className="cocktails-section-inner">
+      <div className="mx-auto w-full max-w-[1240px]">
         <div className="section-heading">
           <h2 id="cocktails-title">The classics</h2>
           <p>Four enduring cocktails, thoughtfully made.</p>
