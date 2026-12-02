@@ -1,6 +1,7 @@
 import React from 'react';
 import { Box, Button } from '@mui/material';
-import logo from '../assests/images/logo.svg';
+
+const logo = `${process.env.PUBLIC_URL}/images/logo.webp`;
 
 const navSections = [
   { id: 'cocktails', label: 'Cocktails' },

@@ -58,7 +58,7 @@ body {
   background-color: #000;
   background-image:
     linear-gradient(135deg, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.9)),
-    url('./assests/images/noise.png');
+    var(--noise-image);
   background-size: 100% 100%, 720px auto;
   background-position: center;
   background-repeat: no-repeat, repeat;
@@ -130,7 +130,7 @@ html {
   position: absolute;
   z-index: 0;
   inset: 0;
-  background: url('./assests/images/noise.png') repeat;
+  background: var(--noise-image) repeat;
   background-size: 720px auto;
   content: '';
   opacity: 0.12;
@@ -849,7 +849,7 @@ html {
   color: var(--text-primary);
   background-image:
     linear-gradient(90deg, rgba(5, 5, 6, 0.94) 0%, rgba(5, 5, 6, 0.84) 42%, rgba(5, 5, 6, 0.58) 100%),
-    url('./assests/images/footer-bg.webp');
+    var(--footer-image);
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -963,7 +963,7 @@ html {
     padding: 3.75rem 1.25rem 1.5rem;
     background-image:
       linear-gradient(rgba(5, 5, 6, 0.84), rgba(5, 5, 6, 0.92)),
-      url('./assests/images/footer-bg.webp');
+      var(--footer-image);
     background-position: center;
   }
 

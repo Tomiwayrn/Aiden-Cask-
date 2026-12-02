@@ -1,9 +1,10 @@
 import React from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
-import margaritaImage from '../../assests/images/magarita.webp';
-import leaf from '../../assests/images/cocktail-left-leaf.png';
-import downArrow from '../../assests/images/arrow.png';
+
+const margaritaImage = `${process.env.PUBLIC_URL}/images/magarita.webp`;
+const leaf = `${process.env.PUBLIC_URL}/images/cocktail-left-leaf.webp`;
+const downArrow = `${process.env.PUBLIC_URL}/images/arrow.png`;
 
 const Hero = () => {
   useGSAP(() => {

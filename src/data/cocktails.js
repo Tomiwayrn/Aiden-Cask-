@@ -1,13 +1,8 @@
-import dryMartiniImage from '../assests/images/dry martini.webp';
-import palomaImage from '../assests/images/paloma.webp';
-import mojitoImage from '../assests/images/mojito.webp';
-import margaritaImage from '../assests/images/magarita.webp';
-
 export const cocktails = [
   {
     id: 'dry-martini',
     name: 'Dry Martini',
-    image: dryMartiniImage,
+    image: `${process.env.PUBLIC_URL}/images/dry martini.webp`,
     requiredIngredients: [
       { name: 'Gin', amount: '60 ml' },
       { name: 'Dry vermouth', amount: '10 ml' },
@@ -18,7 +13,7 @@ export const cocktails = [
   {
     id: 'paloma',
     name: 'Paloma',
-    image: palomaImage,
+    image: `${process.env.PUBLIC_URL}/images/paloma.webp`,
     requiredIngredients: [
       { name: 'Tequila', amount: '50 ml' },
       { name: 'Grapefruit soda', amount: '120 ml' },
@@ -30,7 +25,7 @@ export const cocktails = [
   {
     id: 'mojito',
     name: 'Mojito',
-    image: mojitoImage,
+    image: `${process.env.PUBLIC_URL}/images/mojito.webp`,
     requiredIngredients: [
       { name: 'White rum', amount: '50 ml' },
       { name: 'Lime', amount: '25 ml juice' },
@@ -44,7 +39,7 @@ export const cocktails = [
   {
     id: 'margarita',
     name: 'Margarita',
-    image: margaritaImage,
+    image: `${process.env.PUBLIC_URL}/images/magarita.webp`,
     requiredIngredients: [
       { name: 'Tequila', amount: '50 ml' },
       { name: 'Orange liqueur', amount: '25 ml' },

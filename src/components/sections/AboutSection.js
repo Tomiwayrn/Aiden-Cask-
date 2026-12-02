@@ -1,5 +1,6 @@
 import React from 'react';
-import footerDrinks from '../../assests/images/footer-drinks.png';
+
+const aboutDrinks = `${process.env.PUBLIC_URL}/images/about-drinks.webp`;
 
 export default function AboutSection() {
   return (
@@ -22,7 +23,7 @@ export default function AboutSection() {
       </div>
       <img
         className="block w-full max-w-[480px] max-h-[420px] justify-self-start object-contain mobile:max-h-[260px] mobile:justify-self-stretch"
-        src={footerDrinks}
+        src={aboutDrinks}
         alt=""
       />
     </section>
